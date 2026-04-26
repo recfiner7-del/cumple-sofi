@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Querida sofi 🌹</title>
+
+<style>
+body{margin:0;overflow:hidden;background:black;font-family:sans-serif}
+
+/* LOADER */
+#loader{
+  position:fixed;width:100%;height:100%;
+  display:flex;justify-content:center;align-items:center;
+  flex-direction:column;background:black;
+  z-index:9999;
+}
+
+.loader-heart{
+  width:80px;height:80px;background:#ff2b4c;
+  transform:rotate(-45deg);
+  animation:pulse 1.3s infinite;
+}
+.loader-heart:before,.loader-heart:after{
+  content:"";position:absolute;width:80px;height:80px;
+  background:#ff2b4c;border-radius:50%;
+}
+.loader-heart:before{top:-40px}
+.loader-heart:after{left:40px}
+
+@keyframes pulse{50%{transform:rotate(-45deg) scale(1.2)}}
+
+/* HEART SECTION */
+#heart-section{
+  position:fixed;width:100%;height:100%;
+  background:radial-gradient(#200,#000);
+}
+
+#bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* ROSA */
+#rose{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:200px;
+  filter:drop-shadow(0 0 20px red);
+  animation:float 3s infinite ease-in-out;
+  z-index: 1;
+}
+@keyframes float{
+  50%{transform:translate(-50%,-60%) scale(1.05);}
+}
+
+/* MODAL */
+.modal{
+  position:fixed;width:100%;height:100%;
+  background:rgba(0,0,0,.8);
+  display:flex;justify-content:center;align-items:center;
+  opacity:0;pointer-events:none;
+  z-index: 2;
+}
+.modal.active{opacity:1;pointer-events:auto}
+
+.modal-box{
+  background:#111;padding:30px;border-radius:20px;
+  color:white;text-align:center;
+  box-shadow:0 0 40px #ff2b4c;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:10px;right:15px;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* LLUVIA */
+#love-section{
+  display:none;
+  position:fixed;width:100%;height:100%;
+  background:black;overflow:hidden;
+}
+
+.love-word{
+  position:absolute;
+  color:#ff69b4;
+  text-shadow:0 0 15px pink,0 0 30px red;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-100px);
+    opacity:0;
+  }
+  10%{opacity:1;}
+  90%{opacity:1;}
+  100%{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+.explosion{
+  position:absolute;
+  font-weight:bold;
+  text-shadow:0 0 10px white,0 0 20px pink;
+  animation:explode 1.5s forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-heart"></div>
+</div>
+
+<!-- HEART -->
+<div id="heart-section">
+
+<canvas id="bg"></canvas>
+
+<img id="rose"
+src="rosa.jpg"
+onerror="this.src='rosa.jpg'">
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="close" onclick="cerrar()">×</div>
+    <h2>Para ti con mucho cariño ❤️</h2>
+    <p>Hoy no es un día cualquiera… hoy celebra su cumpleaños alguien muy especial ✨
+
+Quiero que sepas que tienes una forma única de hacer que todo se sienta más ligero y agradable. Tu manera de ser, de hablar y hasta de reír tiene algo que simplemente se disfruta… de esas cosas que, sin darte cuenta, hacen el día un poquito mejor.
+
+En este día tan especial, espero que la vida te regale muchos momentos felices, sueños que se vayan cumpliendo y miles de razones para sonreír. Te mereces cosas muy bonitas, hoy y siempre.
+
+Gracias por ser como eres y por esos pequeños detalles que, aunque parezcan simples, no pasan desapercibidos 😉
+
+Feliz cumpleaños 🎂💫
+</p>
+  </div>
+</div>
+
+</div>
+
+<!-- LLUVIA -->
+<div id="love-section">
+<audio id="music" loop>
+<source src="prueba.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+/* LOADER */
+setTimeout(()=>{
+  loader.style.display="none";
+},2000);
+
+/* CLICK GLOBAL */
+document.addEventListener("click",(e)=>{
+  if(!document.getElementById("modal").classList.contains("active")){
+    document.getElementById("modal").classList.add("active");
+  }
+});
+
+/* CERRAR */
+function cerrar(){
+
+  const music = document.getElementById("music");
+
+  // 🔥 FORZAR AUDIO con interacción
+  music.muted = true;
+  music.play();
+
+  setTimeout(()=>{
+    music.muted = false;
+  },100);
+
+  document.getElementById("modal").classList.remove("active");
+
+  setTimeout(()=>{
+    document.getElementById("heart-section").style.display="none";
+    iniciarLluvia();
+  },500);
+}
+
+/* LLUVIA PRO */
+function iniciarLluvia(){
+
+  console.log("LLUVIA INICIADA");
+
+  const love = document.getElementById("love-section");
+  love.style.display = "block";
+
+  const music = document.getElementById("music");
+  music.currentTime = 0;
+  music.play().catch(()=>{});
+
+  const frases = [
+     "Feliz cumpleaños 🎂✨",
+  "Eres increíble 💖",
+  "Hoy celebramos tu vida 🌸",
+  "Tu sonrisa ilumina todo ✨",
+  "Eres pura magia 💫",
+  "Que todos tus sueños se cumplan 🌙",
+  "Hoy el mundo es más bonito porque naciste tú 🌍💕",
+  "Eres especial en todos los sentidos 🌷",
+  "Nunca dejes de brillar ✨",
+  "Eres única 💕",
+  "Gracias por existir 🌹",
+  "Tu felicidad es lo más importante 💖",
+  "Eres luz en la vida de muchos ✨",
+  "Hoy es tu día, disfrútalo 🎉",
+  "Eres más fuerte de lo que crees 💫",
+  "Todo lo bonito te lo mereces 💐",
+  "Tu esencia es hermosa 🌸",
+  "Sigue brillando siempre ✨",
+  "Eres simplemente maravillosa 💖",
+  "Feliz vida 💕"
+  ];
+
+  const imgs = [
+    "sofi1.png","sofi2.png","sofi3.png",
+    "sofi4.png","sofi5.png","sofi6.png","sofi7.png"
+  ];
+
+  // 🔥 ASEGURAR COLUMNAS
+  const columnas = Math.max(6, Math.floor(window.innerWidth / 120));
+
+  for(let i = 0; i < columnas; i++){
+
+    const x = i * (window.innerWidth / columnas);
+
+    setInterval(()=>{
+
+      const tipo = Math.random();
+
+      if(tipo < 0.3){
+
+        const img = document.createElement("img");
+        img.src = imgs[Math.floor(Math.random()*imgs.length)];
+        img.className = "love-word";
+
+        img.style.position = "absolute";
+        img.style.left = x + "px";
+        img.style.top = "-120px";
+
+        img.style.width = "90px";
+        img.style.animationDuration = (Math.random()*6+10)+"s";
+
+        img.style.filter = "drop-shadow(0 0 12px #fff) drop-shadow(0 0 25px #ff69b4)";
+
+        love.appendChild(img);
+
+        setTimeout(()=>img.remove(),20000);
+
+      } else {
+
+        const txt = document.createElement("div");
+        txt.className = "love-word";
+
+        txt.innerText = frases[Math.floor(Math.random()*frases.length)];
+
+        txt.style.position = "absolute";
+        txt.style.left = x + "px";
+        txt.style.top = "-80px";
+
+        txt.style.fontSize = (Math.random()*10+20)+"px";
+
+        // 🔥 ESTO FALTABA (IMPORTANTE)
+        txt.style.color = "#ff69b4";
+        txt.style.textShadow = "0 0 12px #fff, 0 0 24px #ff69b4";
+
+        txt.style.animationDuration = (Math.random()*6+10)+"s";
+
+        love.appendChild(txt);
+
+        setTimeout(()=>txt.remove(),20000);
+      }
+
+    }, Math.random()*1000 + 500);
+  }
+  // 💥 EXPLOSIONES RESTAURADAS
+love.addEventListener("click", e=>{
+  for(let i=0;i<40;i++){
+    const p = document.createElement("div");
+    p.className = "explosion";
+
+    p.innerText = Math.random()>0.3 ? "Eres unica" : "❤️";
+
+    p.style.left = e.clientX+"px";
+    p.style.top = e.clientY+"px";
+
+    p.style.color = "#ff69b4";
+    p.style.textShadow = "0 0 10px #fff, 0 0 20px #ff69b4";
+
+    const ang = Math.random()*Math.PI*2;
+    const dist = Math.random()*150+80;
+
+    p.style.setProperty("--x",Math.cos(ang)*dist+"px");
+    p.style.setProperty("--y",Math.sin(ang)*dist+"px");
+
+    love.appendChild(p);
+    setTimeout(()=>p.remove(),1800);
+  }
+});
+
+}
+// ✨ PARTICULAS GIRANDO ALREDEDOR DE LA ROSA
+
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+for(let i=0;i<200;i++){ // menos partículas = más limpio
+  particles.push({
+    angle: Math.random()*Math.PI*2,
+
+    // 🔥 nacen más lejos (no todas en el centro)
+    radius: Math.random()*200 + 50,
+
+    speed: Math.random()*0.001+0.002, // más suave
+
+    size: Math.random()*2+0.5,
+
+    maxRadius: Math.random()*500 + 150
+  });
+}
+
+function animarParticulas(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const cx = canvas.width/2;
+  const cy = canvas.height/2;
+
+  particles.forEach(p=>{
+
+    p.angle += p.speed;
+    p.radius += 0.4;
+
+    if(p.radius > p.maxRadius){
+      p.radius = 0;
+    }
+
+    const x = cx + Math.cos(p.angle)*p.radius;
+    const y = cy + Math.sin(p.angle)*p.radius;
+
+    ctx.beginPath();
+    ctx.arc(x,y,p.size,0,Math.PI*2);
+
+    ctx.fillStyle = Math.random() > 0.9 
+  ? "rgba(255,105,180,0.8)" 
+  : "rgba(255,255,255,0.8)";
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = "white";
+
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animarParticulas);
+}
+
+animarParticulas();
+
+</script>
+
+</body>
+</html>
